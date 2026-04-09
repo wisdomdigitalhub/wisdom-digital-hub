@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom Digital Business</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"><style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: white;
+}
+
+header {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  animation: fadeIn 1.5s ease;
+}
+
+h1 {font-size: 36px; margin:0;}
+p {color:#94a3b8;}
+
+.container {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(30,41,59,0.7);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: slideUp 1s ease;
+}
+
+h2 {margin-top:0;}
+
+label {
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+select, input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 16px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+  font-size: 22px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  animation: bounce 2s infinite;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;} to {opacity:1;}
+}
+
+@keyframes slideUp {
+  from {transform: translateY(40px); opacity:0;}
+  to {transform: translateY(0); opacity:1;}
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);} 
+  50% {transform: translateY(-10px);} 
+}
+
+.price-card {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px solid transparent;
+}
+
+.price-card:hover {
+  transform: scale(1.05);
+  border: 2px solid #22c55e;
+}
+
+.selected {
+  border: 2px solid #22c55e;
+  background: #022c22;
+}
+
+</style></head><body><header>
+<h1>Wisdom Digital Business</h1>
+<p>Premium Websites & Invoice Systems for Businesses</p>
+</header><div class="container"><div class="card">
+<h2>Choose Services</h2><div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;"><div onclick="selectService('website','Simple Website - ₦300000')" class="price-card" id="web-simple">
+<h3>Simple Website</h3>
+<p>₦300,000</p>
+</div><div onclick="selectService('website','Premium Website - ₦400000')" class="price-card" id="web-premium">
+<h3>Premium Website</h3>
+<p>₦400,000</p>
+</div><div onclick="selectService('invoice','Basic Invoice - ₦400000')" class="price-card" id="inv-basic">
+<h3>Basic Invoice</h3>
+<p>₦40,000</p>
+</div><div onclick="selectService('invoice','Premium Invoice - ₦450000')" class="price-card" id="inv-premium">
+<h3>Premium Invoice</h3>
+<p>₦450,000</p>
+</div></div><input type="hidden" id="website">
+<input type="hidden" id="invoice"></div><div class="card">
+<h2>Your Details</h2><input type="text" id="business" placeholder="Business / School / Agency Name" required>
+<input type="text" id="phone" placeholder="Phone Number" required><label>Do you have a logo?</label> <select id="logo">
+
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+</select></div><button onclick="sendWhatsApp()">Send Request</button>
+
+</div><a class="whatsapp" href="https://wa.me/231771652394">💬</a>
+
+<footer>
+<p>© 2026 Wisdom Digital Business</p>
+</footer><script>
+function selectService(type, value) {
+  if(type === 'website') {
+    document.getElementById('website').value = value;
+    document.getElementById('web-simple').classList.remove('selected');
+    document.getElementById('web-premium').classList.remove('selected');
+    if(value.includes('300000')) document.getElementById('web-simple').classList.add('selected');
+    if(value.includes('400000')) document.getElementById('web-premium').classList.add('selected');
+  }
+
+  if(type === 'invoice') {
+    document.getElementById('invoice').value = value;
+    document.getElementById('inv-basic').classList.remove('selected');
+    document.getElementById('inv-premium').classList.remove('selected');
+    if(value.includes('40000')) document.getElementById('inv-basic').classList.add('selected');
+    if(value.includes('450000')) document.getElementById('inv-premium').classList.add('selected');
+  }
+}
+
+function sendWhatsApp() {
+  let business = document.getElementById('business').value;
+  let phone = document.getElementById('phone').value;
+  let website = document.getElementById('website').value;
+  let invoice = document.getElementById('invoice').value;
+  let logo = document.getElementById('logo').value;
+
+  if (!business || !phone) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  let total = 0;
+
+  if (website.includes('300000')) total += 300000;
+  if (website.includes('400000')) total += 400000;
+  if (invoice.includes('400000')) total += 400000;
+  if (invoice.includes('450000')) total += 450000;
+
+  let message = `Hello, I just visited Wisdom Digital Hub website and I’m interested in your services.%0A%0ABusiness Name: ${business}%0APhone: ${phone}%0ALogo: ${logo}%0A%0ASelected Services:%0AWebsite: ${website || "None"}%0AInvoice: ${invoice || "None"}%0A%0ATotal Cost: ₦${total}%0A%0APlease I would like to discuss my project in detail. Thank you.`;
+
+  window.open(`https://wa.me/231771652394?text=${message}`, '_blank');
+}
+</script></body>
+</html>
